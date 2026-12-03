@@ -1,4 +1,4 @@
----
+/se---
 date: 2026-05-18
 modified: 2026-05-19T00:04:46+02:00
 ---
@@ -64,6 +64,21 @@ POST /urls
 - Returns a `short_url` object
 
 This endpoint accepts a long URL and optional parameters, returning the generated short URL. When using REST APIs, ensure proper HTTP verbs: POST for creation, PUT or PATCH for updates, DELETE for deletion, and GET for retrieval. Use plural nouns for resource paths (e.g., `/urls` not `/url`). While these conventions may seem pedantic, some interviewers care deeply about RESTful principles.
+
+An example:
+```python
+// Shorten a URL
+POST /urls
+{
+  "long_url": "https://www.example.com/some/very/long/url",
+  "custom_alias": "optional_custom_alias",
+  "expiration_date": "optional_expiration_date"
+}
+->
+{
+  "short_url": "http://short.ly/abc123"
+}
+```
 ## Redirect to Original URL
 ```
 GET /{short_url}
@@ -73,6 +88,13 @@ GET /{short_url}
 - Returns a redirect to the `original_url`
 
 When a client issues this GET request with a short code, it hits the URL shortener service, which looks up the corresponding long URL and issues a redirect response. The client then navigates to the original destination.
+
+An example:
+```python
+// Redirect to Original URL
+GET /{short_code}
+-> HTTP 302 Redirect to the original long URL
+```
 
 # High-Level Design
 With requirements, entities, and APIs defined, the next phase involves diagramming the system to satisfy the core functional requirements. Work through each API endpoint methodically, drawing the components necessary to handle each request.
